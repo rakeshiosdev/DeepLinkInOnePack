@@ -11,17 +11,25 @@ struct SettingView: View {
     @EnvironmentObject var router: AppNavigator
     var body: some View {
         
-        VStack {
-            Text("Setting View")
+        VStack(spacing: 20) {
+            Text("Setting Screen")
+                .font(.largeTitle)
             
-            Button("Go Profile") {
+            DSButton {
                 router.navigate(to: .profile)
+            } label: {
+                Text("Go To Profile Screen")
+                    .font(.system(size: 16, weight: .semibold, design: .monospaced))
             }
             
-            Button("Go Userdetail") {
+            DSButton {
                 router.navigate(to: .userDetail)
+            } label: {
+                Text("Go To Userdetail Screen")
+                    .font(.system(size: 16, weight: .semibold, design: .monospaced))
             }
         }
+        .padding()
         .navigationTitle("Setting")
     }
 }

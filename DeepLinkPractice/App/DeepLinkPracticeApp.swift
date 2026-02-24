@@ -15,6 +15,15 @@ struct DeepLinkPracticeApp: App {
         let center = UNUserNotificationCenter.current()
         center.delegate = NotificationDelegate.shared
         
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = UIColor.systemBlue
+        appearance.titleTextAttributes = [.foregroundColor: UIColor.white]
+        appearance.largeTitleTextAttributes = [.foregroundColor: UIColor.white]
+
+        UINavigationBar.appearance().standardAppearance = appearance
+        UINavigationBar.appearance().scrollEdgeAppearance = appearance
+        
         Task {
             await LocalNotificationManager.shared.requestPermission()
         }

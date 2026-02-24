@@ -10,63 +10,52 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject var router: AppNavigator
     @Environment(\.openURL) private var openURL
+     private let viewModel = HomeViewModel()
     
     var body: some View {
         VStack(spacing: 20) {
-            Text("Home View")
             
-            Button("Prefers In App") {
+            DSButton {
                 openURL(URL(string: "https://www.google.com/")!, prefersInApp: true)
+            } label: {
+                Text("Open Google (In-App Browser)")
+                    .font(.system(size: 16, weight: .semibold, design: .monospaced))
             }
             
-            Button("Go Setting") {
+            DSButton {
                 router.navigate(to: .setting)
+            } label: {
+                Text("Go to Settings Screen")
+                    .font(.system(size: 16, weight: .semibold, design: .monospaced))
             }
             
-            Button("Direct call") {
+            DSButton {
                 let url = URL(string: "myapp://profile/user/")!
                 router.handleDeepLink(url)
+            } label: {
+                Text("Open Profile via Router (Deep Link)")
+                    .font(.system(size: 16, weight: .semibold, design: .monospaced))
             }
             
-            Button("Trigger onOpenURL") {
+            DSButton {
                 let url = URL(string: "myapp://profile/user/")!
                 openURL(url)
+            } label: {
+                Text("Open Profile via onOpenURL")
+                    .font(.system(size: 16, weight: .semibold, design: .monospaced))
             }
             
-            Button("Schedule Notification in 5 seconds") {
-                scheduleNotification(title: "Hello", body: "This is local notification", timeInterval: 2)
+            DSButton {
+                viewModel.scheduleNotification(title: "Hello", body: "This is local notification", timeInterval: 2)
+            } label: {
+                Text("Schedule Local Notification (2 sec)")
+                    .font(.system(size: 16, weight: .semibold, design: .monospaced))
             }
+            
         }
         .padding()
         .navigationTitle("Home")
-    }
-    
-    func scheduleNotification(
-        title: String,
-        body: String,
-        timeInterval: TimeInterval
-    ) {
-        let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = body
-        content.sound = .default
-        
-        content.userInfo = [
-            "deepLink": "myapp://profile/user/"
-        ]
-        
-        let trigger = UNTimeIntervalNotificationTrigger(
-            timeInterval: timeInterval,
-            repeats: false
-        )
-        
-        let request = UNNotificationRequest(
-            identifier: UUID().uuidString,
-            content: content,
-            trigger: trigger
-        )
-        
-        UNUserNotificationCenter.current().add(request)
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

@@ -10,7 +10,7 @@ import SwiftUI
 struct UserDetailView: View {
     var body: some View {
         VStack {
-            Text("User Details View")
+            Text("User Details Screen")
         }
         .navigationTitle("User Details")
     }
